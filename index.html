@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL转二维码工具</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔗 URL转二维码工具</h1>
+            <p>快速将任何URL转换为二维码，方便分享和访问</p>
+            <div class="signature">
+                <span class="signature-text">万诗语</span>
+            </div>
+        </header>
+        
+        <main>
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="urlInput">输入URL地址：</label>
+                    <div class="input-wrapper">
+                        <input type="url" id="urlInput" placeholder="https://example.com" required>
+                        <button id="generateBtn" class="generate-btn">生成二维码</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="qr-container">
+                    <canvas id="qrcode"></canvas>
+                </div>
+                <div class="actions">
+                    <button id="downloadBtn" class="action-btn download-btn">下载二维码</button>
+                    <button id="copyBtn" class="action-btn copy-btn">复制链接</button>
+                </div>
+                <div class="url-display">
+                    <span class="label">原始URL：</span>
+                    <span id="originalUrl" class="url-text"></span>
+                </div>
+            </div>
+            
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <span class="error-icon">⚠️</span>
+                <span id="errorText"></span>
+            </div>
+        </main>
+        
+        <footer>
+            <p>支持所有有效的URL格式，包括http、https等协议</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
