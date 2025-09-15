@@ -34,8 +34,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // 验证URL格式
 function validateUrl() {
-    const url = urlInput.value.trim();
-    const isValid = isValidUrl(url);
+    const raw = urlInput.value.trim();
+    const normalized = normalizeUrl(raw);
+    const isValid = isValidUrl(normalized);
     
     if (url && !isValid) {
         urlInput.setCustomValidity('请输入有效的URL地址');
@@ -54,18 +55,35 @@ function isValidUrl(string) {
     }
 }
 
+// 规范化URL：若缺少协议则自动补全为 https://
+function normalizeUrl(input) {
+    if (!input) return '';
+    const trimmed = input.trim();
+    // 已包含协议（例如 mailto:, http:, https: 等）
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
+        return trimmed;
+    }
+    // 协议相对URL（以 // 开头）
+    if (/^\/\//.test(trimmed)) {
+        return `https:${trimmed}`;
+    }
+    // 普通域名或路径，默认补全为 https://
+    return `https://${trimmed}`;
+}
+
 // 生成二维码
 async function generateQRCode() {
-    const url = urlInput.value.trim();
+    const rawInput = urlInput.value.trim();
+    const url = normalizeUrl(rawInput);
     
     // 验证输入
-    if (!url) {
+    if (!rawInput) {
         showError('请输入URL地址');
         return;
     }
     
     if (!isValidUrl(url)) {
-        showError('请输入有效的URL地址（必须以http://或https://开头）');
+        showError('请输入有效的URL地址');
         return;
     }
     
@@ -130,6 +148,8 @@ async function generateQRCode() {
         // 保存当前URL
         currentUrl = url;
         originalUrl.textContent = url;
+        // 将输入框更新为规范化后的URL，便于复制
+        urlInput.value = url;
         
         // 显示结果
         resultSection.style.display = 'block';

@@ -33,8 +33,11 @@ npx http-server
 
 ### 基本使用
 1. **输入URL** - 在输入框中输入要转换的URL地址
-   - 支持 `http://` 和 `https://` 协议
-   - 例如：`https://www.example.com`
+   - 现在支持“省略协议自动补全”：如果未输入 `http://` 或 `https://`，系统会自动补全为 `https://`
+   - 示例输入均可正常识别：
+     - `https://www.example.com`
+     - `www.example.com` → 自动变为 `https://www.example.com`
+     - `example.com/path?a=1` → 自动变为 `https://example.com/path?a=1`
    
 2. **生成二维码** - 点击"生成二维码"按钮或按回车键
    - 系统会自动验证URL格式
@@ -183,3 +186,4 @@ A: 当前版本专门针对URL优化，如需生成其他内容：
 ---
 
 ⭐ 如果这个项目对你有帮助，请给它一个星标！
+
